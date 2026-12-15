@@ -198,7 +198,8 @@ openvpn:
   use_latest: false
   # Optional parts, all enabled by default. Set to false to skip:
   #manage_pki: true             # certificates.sls: EasyRSA download, CA/server/client certs, ta.key, crl.pem (needs 'easyrsa' and 'server_clients' below)
-  #manage_client_configs: true  # clients_configs.sls: /etc/openvpn/client-configs/*.ovpn (needs 'server_clients' and 'clients_base_config' below)
+  #manage_client_configs: true  # clients_configs.sls: /etc/openvpn/client-configs/*.ovpn and /etc/openvpn/server/perclient/* from 'server_clients' 'config' (needs 'server_clients' and 'clients_base_config' below).
+                                # Reads certs/keys from /opt/EasyRSA: if manage_pki is false, provide them there or set this to false too
   #patch_unit_timestamps: true  # service.sls: remove --suppress-timestamps from openvpn-server@.service and run daemon-reload
   easyrsa:
     tgz_link: https://github.com/OpenVPN/easy-rsa/releases/download/v3.0.8/EasyRSA-3.0.8.tgz
