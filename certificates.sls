@@ -1,3 +1,5 @@
+{#- PKI: download EasyRSA, build CA/server/client certs, ta.key, crl.pem. Disable with openvpn:manage_pki: False #}
+{%- if salt['pillar.get']('openvpn:manage_pki', True) %}
 easyrsa install:
   archive.extracted:
     - name: /opt/EasyRSA
@@ -102,3 +104,4 @@ restart {{ server_name }} server after revoking:
     - onchanges:
       - cmd: "gen-crl after cert changes"
 {%- endfor %}
+{%- endif %}

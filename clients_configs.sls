@@ -1,3 +1,5 @@
+{#- Client .ovpn files in /etc/openvpn/client-configs and per-client configs. Disable with openvpn:manage_client_configs: False #}
+{%- if salt['pillar.get']('openvpn:manage_client_configs', True) %}
 {%- set client_config_dir = "/etc/openvpn/server/perclient" %}
 
 create configs dir:
@@ -36,3 +38,4 @@ openvpn_config_{{ client_name }}_client_config:
 
   {%- endif %}
 {%- endfor %}
+{%- endif %}
