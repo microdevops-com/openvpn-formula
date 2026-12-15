@@ -2,6 +2,8 @@
 
 {%- from "openvpn/map.jinja" import mapdata as map with context %}
 
+{#- Edits the packaged unit file and runs daemon-reload on every run. Disable with openvpn:patch_unit_timestamps: False #}
+{%- if salt['pillar.get']('openvpn:patch_unit_timestamps', True) %}
 add timestamp to logfile:
   file.replace:
     - name: /usr/lib/systemd/system/openvpn-server@.service
@@ -10,6 +12,7 @@ add timestamp to logfile:
   cmd.run:
     - name: systemctl daemon-reload
     - shell: /bin/bash
+{%- endif %}
 
 {% if map.multi_services %}
 # If the OS is using systemd, then each openvpn config has its own service
